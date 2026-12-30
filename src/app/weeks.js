@@ -15,7 +15,7 @@ export function weeksScreen(ctx) {
   };
   return [
     h('h1', null, 'Past weeks'),
-    h('p', { class: 'count' }, h('strong', null, String(reviewed)), 'weeks reviewed'),
+    h('p', { class: 'count' }, h('strong', null, String(reviewed)), reviewed === 1 ? 'week reviewed' : 'weeks reviewed'),
     rows.length === 0 && h('p', { class: 'card empty' }, 'Your weeks will show here.'),
     rows.length > 0 && h('table', { class: 'sr' }, h('caption', null, 'Blocks finished each week'),
       h('tbody', null, rows.map((r) => h('tr', null, h('th', null, r.id), h('td', null, String(r.finished)))))),

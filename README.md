@@ -35,3 +35,5 @@ Everything stays in your browser. No accounts, analytics, cookies or AI, and no 
 ## Licence
 
 MIT, copyright Thomas Cherickal.
+
+The heading fonts in `styles/fonts/` are bundled with the app and keep their own open licences, listed in `styles/fonts/OFL.txt`.
