@@ -1,0 +1,16 @@
+[
+  ["src/rules/timer.js", "done * 5 >= timer.planned * 4", "done * 5 > timer.planned * 4"],
+  ["src/rules/timer.js", "endsAt: now + timer.leftMs", "endsAt: timer.endsAt"],
+  ["src/rules/timer.js", "Math.floor(done / MINUTE)", "Math.ceil(done / MINUTE)"],
+  ["src/rules/timer.js", "blocksToday % 4 === 0", "blocksToday % 3 === 0"],
+  ["src/rules/timer.js", "Math.min(90,", "Math.min(91,"],
+  ["src/rules/timer.js", "!isPaused(timer) && now", "now"],
+  ["src/rules/dates.js", "start + 7) % 7", "start + 7) % 6"],
+  ["src/rules/dates.js", "(start === 1 && weekday(day) === 0)", "weekday(day) === 0"],
+  ["src/rules/week.js", "SLOTS = 3", "SLOTS = 4"],
+  ["src/rules/week.js", "goal.carried >= 2", "goal.carried > 2"],
+  ["src/rules/week.js", "[0, 1, 2].every", "[0, 1].every"],
+  ["src/rules/week.js", "b.counts).length", "true).length"],
+  ["src/rules/week.js", "c.id < addDays(week, 7)", "c.id <= addDays(week, 7)"],
+  ["src/rules/week.js", "out.some((g) => g.title === title)", "false"]
+]
