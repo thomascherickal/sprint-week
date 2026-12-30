@@ -9,6 +9,7 @@ async function tabTo(page, locator) {
 }
 
 test('plan a goal, focus on it and check in by keyboard, across two tabs', async ({ page, context }) => {
+  await page.route('https://openrouter.ai/**', (r) => r.fulfill({ json: { data: [] }, headers: { 'access-control-allow-origin': '*' } })); // tabbing may pass the assistant
   await context.clock.install({ time: new Date(2027, 0, 12, 10, 0, 0) });
   await page.goto('./#/');
   await tabTo(page, page.getByRole('button', { name: 'Plan this week' }));

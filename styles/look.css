@@ -107,7 +107,8 @@ fieldset.card > legend + * { clear: both; }
 [data-theme='professional'] .banners .banner { border: 0; border-radius: 0 12px 12px 12px; background: var(--surface2); }
 :where([data-theme='professional']) input, :where([data-theme='professional']) select, :where([data-theme='professional']) textarea { border-radius: 4px; }
 [data-theme='professional'] .one { border-radius: 0; border-block: 2px solid var(--ink); background: none; padding-inline: 0; margin-bottom: 2.2rem; }
-@media (min-width: 48rem) {
+/* The docked assistant takes about 25rem from 1000px up, so the three goal columns wait for 73rem there. */
+@media (min-width: 48rem) and (max-width: 999.98px), (min-width: 73rem) {
   [data-theme='professional'] .goals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
@@ -126,7 +127,7 @@ fieldset.card > legend + * { clear: both; }
 :where([data-theme='artistic']) .card, :where([data-theme='artistic']) .facts li { background: linear-gradient(140deg, var(--surface2), var(--surface)); border: 1px solid var(--line); border-radius: 44px 8px 44px 8px; padding: 1.5rem; box-shadow: none; }
 :where([data-theme='artistic']) .btn { border-radius: 18px 4px 18px 4px; }
 :where([data-theme='artistic']) .btn.primary { background: linear-gradient(110deg, var(--btn), var(--btn2)); border-color: transparent; }
-@media (min-width: 40rem) {
+@media (min-width: 40rem) and (max-width: 999.98px), (min-width: 65rem) {
   [data-theme='artistic'] .grid:not(.stats) > .card:first-child { grid-column: 1 / -1; }
 }
 [data-theme='artistic'] .banners .banner { border-color: var(--line); border-radius: 28px 6px 28px 6px; }
@@ -156,3 +157,5 @@ fieldset.card > legend + * { clear: both; }
 [data-theme='techno'] .clock { background: var(--bg3); border: 2px solid var(--d1); letter-spacing: 0.06em; }
 [data-theme='techno'] .one { border-radius: 0; border: 1px solid var(--line); border-left: 10px solid var(--d1); }
 [data-theme='techno'] .goals { counter-reset: lane; }
+/* The shared Sample Data cards sit closer than the folder tabs on professional cards need. */
+[data-theme='professional'] .sample-cards { row-gap: 1.6rem; padding-top: 0.8rem; }

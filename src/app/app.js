@@ -4,6 +4,7 @@ import { planScreen } from './plan.js';
 import { reviewScreen } from './review.js';
 import { weeksScreen } from './weeks.js';
 import { settingsScreen } from './settings.js';
+import { blocksFor } from '../rules/week.js';
 
 const common = { id: 'str', updatedAt: 'num', sample: { opt: 'bool' } };
 const timer = {
@@ -13,6 +14,23 @@ const timer = {
 const goal = {
   ...common, week: 'str', title: 'str', doneWhen: 'str', estimate: 'num', done: 'bool', carried: 'num',
   tasks: { list: { id: 'str', text: 'str', done: 'bool' } },
+};
+
+const day = (s) => new Date(`${s}T12:00`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+const goalTitle = (b, all) => all.goals.find((g) => g.id === b.goalId).title; // every sample block has its goal
+/** The Sample Data tab: goals by week (headed like Past weeks, so they sort), blocks by goal, check-ins by energy, reviews by what was put off. */
+const sampleView = {
+  sections: [
+    { collection: 'goals', title: 'Goals', groupBy: (g) => `Week of ${g.week}`,
+      item: (g, all) => ({ title: g.title, lines: [`Done when ${g.doneWhen}`, `${blocksFor(all.blocks, g.id)} of ${g.estimate} blocks${g.done ? ', done' : ''}`, g.carried > 0 && 'Carried over from the week before'],
+        tags: g.tasks.map((t) => t.text) }) },
+    { collection: 'blocks', title: 'Focus sessions', groupBy: goalTitle,
+      item: (b) => ({ title: `${b.minutes} minutes, ${b.counts ? 'finished' : 'stopped early'}`, lines: [day(b.day)] }) },
+    { collection: 'checkins', title: 'Check-ins', groupBy: (c) => `Energy ${c.energy}`,
+      item: (c) => ({ title: day(c.id), lines: [`Moved: ${c.moved}`, `Blocker: ${c.blocker}`, `Next: ${c.next}`] }) },
+    { collection: 'weeks', title: 'Friday reviews', groupBy: (w) => (w.later.length ? 'Some things put off for later' : 'Nothing put off'),
+      item: (w) => ({ title: `Week of ${day(w.id)}`, lines: [`Worked: ${w.review.worked}`, `Did not: ${w.review.didNot}`, `Stop: ${w.review.stop}`], tags: w.later }) },
+  ],
 };
 
 export const app = {
@@ -29,6 +47,7 @@ export const app = {
   },
   labels: { goals: 'goals', weeks: 'weeks', blocks: 'focus sessions', checkins: 'check-ins' },
   sample,
+  sampleView,
   explain: {
     what: "Sprint Week plans your job search one week at a time: up to three goals, focused 25-minute blocks, a one-minute daily check-in and a short Friday review. There are no streaks, and a missed day resets nothing.",
     steps: [
