@@ -20,7 +20,7 @@ Plan up to three goals, pick one and press Start. Log the block when it ends. Sp
 
 ## Privacy and offline use
 
-Everything stays in your browser. There is no account, no tracking and no AI. After the first visit it works with no connection. An alert may not arrive if the browser is closed, but the time is still right when you return.
+Everything stays in your browser. There is no account and no tracking. An optional AI assistant works only with your own OpenRouter key, and only what you ask it leaves the device. After the first visit it works with no connection. An alert may not arrive if the browser is closed, but the time is still right when you return.
 
 ## Install it
 

@@ -37,8 +37,8 @@ describe('review and past weeks', () => {
     expect($('main').textContent).toContain('Your weeks will show here.');
     await ctx.store.update((d) => Object.assign(d, ctx.app.sample(Date.now()), { settings: d.settings }));
     ctx.rerender();
-    expect($('.count strong').textContent).toBe('1');
-    expect($$('table tr')).toHaveLength(2);
+    expect($('.count strong').textContent).toBe('10');
+    expect($$('table tr')).toHaveLength(14);
     vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:x');
     vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
     const save = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
@@ -47,6 +47,9 @@ describe('review and past weeks', () => {
     await ctx.store.update((d) => { d.goals[3].done = true; });
     ctx.rerender();
     expect($('main').textContent).toContain('Done: Count twenty postings');
+    await ctx.store.update((d) => { d.weeks = d.weeks.slice(0, 1); });
+    ctx.rerender();
+    expect($('.count').textContent).toBe('1week reviewed');
   });
   it('reviews an empty week', async () => {
     await start('review');

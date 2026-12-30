@@ -29,6 +29,20 @@ export const app = {
   },
   labels: { goals: 'goals', weeks: 'weeks', blocks: 'focus sessions', checkins: 'check-ins' },
   sample,
+  ai: {
+    queries: [
+      "Help me pick three goals for this week's job search sprint.",
+      "Break my main goal into 25-minute focus blocks for today.",
+      "Write my Friday review: what went well, what didn't, what's next.",
+      "I missed two days this week. How do I get back on track without guilt?",
+      "What makes a weekly job search goal specific enough to finish?",
+      "Suggest a one-minute check-in question to start each day.",
+      "How many applications, messages and practice sessions fit in one week?",
+      "Turn last week's review into one change for this week.",
+      "What should a job search sprint look like in my first 30 days?",
+      "How do I balance learning, applying and networking in one week?",
+    ],
+  },
   routes: [
     { path: '', label: 'Today', render: todayScreen },
     { path: 'plan', label: 'Plan', render: planScreen },
