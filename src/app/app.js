@@ -29,6 +29,17 @@ export const app = {
   },
   labels: { goals: 'goals', weeks: 'weeks', blocks: 'focus sessions', checkins: 'check-ins' },
   sample,
+  explain: {
+    what: "Sprint Week plans your job search one week at a time: up to three goals, focused 25-minute blocks, a one-minute daily check-in and a short Friday review. There are no streaks, and a missed day resets nothing.",
+    steps: [
+      "Open Plan and write up to three goals for this week.",
+      "On Today, pick one goal and press Start for a focused block. Log the block when it ends.",
+      "Answer the one-minute check-in each day: your energy and one line about the day.",
+      "On Friday, open Review and answer four questions. Next week's plan is filled in from your answers.",
+      "Open Past weeks to see what you finished and what carried over.",
+    ],
+    preview: "weeks",
+  },
   ai: {
     queries: [
       "Help me pick three goals for this week's job search sprint.",

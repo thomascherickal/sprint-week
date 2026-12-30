@@ -10,7 +10,7 @@ async function tabTo(page, locator) {
 
 test('plan a goal, focus on it and check in by keyboard, across two tabs', async ({ page, context }) => {
   await context.clock.install({ time: new Date(2027, 0, 12, 10, 0, 0) });
-  await page.goto('./');
+  await page.goto('./#/');
   await tabTo(page, page.getByRole('button', { name: 'Plan this week' }));
   await page.keyboard.press('Enter');
   await tabTo(page, page.getByLabel('Title'));
@@ -20,7 +20,7 @@ test('plan a goal, focus on it and check in by keyboard, across two tabs', async
   await tabTo(page, page.getByRole('link', { name: 'Today', exact: true }));
   await page.keyboard.press('Enter');
   const other = await context.newPage();
-  await other.goto('./');
+  await other.goto('./#/');
   await tabTo(page, page.getByRole('button', { name: 'Start 25 minutes' }));
   await page.keyboard.press('Enter');
   await expect(page.getByRole('timer')).toHaveText('25:00');

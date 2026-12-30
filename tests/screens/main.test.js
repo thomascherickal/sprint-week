@@ -5,5 +5,5 @@ it('starts the app', async () => {
   const boot = vi.fn();
   vi.doMock('../../src/boot.js', () => ({ boot }));
   await import('../../src/main.js');
-  expect(boot).toHaveBeenCalledWith(app);
+  expect(boot).toHaveBeenCalledWith(app, { landing: 'explain' });
 });
